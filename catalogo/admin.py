@@ -1,3 +1,7 @@
+# Aquí se registran los modelos de 'catalogo' que queremos ver en el panel /admin/.
+# Todavía no hay ninguno.
+
+# admin: herramientas del panel de administración
 from django.contrib import admin
 
-# Register your models here.
+# Registra aquí tus modelos.

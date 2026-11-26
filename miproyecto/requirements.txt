@@ -1,4 +1,9 @@
+# Librerias que necesita el proyecto. Se instalan con: pip install -r miproyecto/requirements.txt
+# Soporte asincrono (ASGI) que necesita Django
 asgiref==3.13.0
+# El framework web
 Django==5.2.19
+# Analiza y da formato a las consultas SQL (lo usa Django)
 sqlparse==0.6.1
+# Datos de las zonas horarias
 tzdata==2026.6

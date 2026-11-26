@@ -1,13 +1,23 @@
+# DATOS DEL CATÁLOGO. De momento sustituyen a la base de datos.
+# LIBROS es una lista de diccionarios: cada diccionario es un libro.
 LIBROS = [
     {
+        # Número único que identifica el libro
         "id": 1,
+        # Título del libro
         "titulo": "Don Quijote de la Mancha",
+        # Nombre del autor o autora
         "autor": "Miguel de Cervantes",
+        # Año de publicación
         "anio": 1605,
+        # Precio en euros
         "precio": 19.90,
+        # True = disponible, False = agotado
         "disponible": True,
+        # Resumen del libro (puede estar vacío)
         "sinopsis": "Un hidalgo enloquecido por los libros de caballerías sale a recorrer La Mancha convencido de ser caballero andante.",
     },
+    # El resto de libros tienen los mismos campos que el primero
     {
         "id": 2,
         "titulo": "Novelas ejemplares",

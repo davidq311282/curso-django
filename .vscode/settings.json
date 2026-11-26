@@ -1,8 +1,13 @@
+// Configuración de VS Code para este proyecto
 {
+    // Python que usa VS Code: el del entorno virtual
     "python.defaultInterpreterPath": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+    // Perfil de terminal que activa el entorno virtual automáticamente
     "terminal.integrated.profiles.windows": {
         "Django (venv)": {
+            // Programa que se abre: PowerShell
             "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            // -NoExit: no cierra la terminal. -Command: ejecuta la activación del venv
             "args": [
                 "-NoExit",
                 "-Command",
@@ -10,5 +15,6 @@
             ]
         }
     },
+    // Usa ese perfil por defecto en las terminales nuevas
     "terminal.integrated.defaultProfile.windows": "Django (venv)"
 }

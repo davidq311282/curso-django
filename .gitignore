@@ -1,7 +1,14 @@
+# Archivos y carpetas que Git NO debe guardar en el repositorio
+# Entorno virtual (se puede volver a crear con requirements.txt)
 venv/
+# Variables de entorno y contraseñas
 .env
+# Base de datos local
 db.sqlite3
+# Archivos estáticos recopilados con collectstatic
 staticfiles/
+# Archivos compilados que genera Python
 __pycache__/
 *.pyc
+# Respuestas de los ejercicios
 respuesta*.txt

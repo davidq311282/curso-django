@@ -1,7 +1,16 @@
+# RUTAS DE LA APP CATALOGO: relaciona cada dirección con su vista.
+
+# path: función para definir una ruta
 from django.urls import path
+# Importa las vistas de esta misma app (catalogo/views.py)
 from . import views
 
+# Cada path lleva: dirección, vista que se ejecuta y nombre de la ruta
 urlpatterns = [
+    # / -> página de inicio
     path('', views.inicio, name='inicio'),
+    # /libros/ -> lista de libros
     path('libros/', views.lista_libros, name='lista_libros'),
+    path('sugerir/', views.sugerir, name='sugerir'),
+    path('gracias/', views.gracias, name='gracias'),
 ]

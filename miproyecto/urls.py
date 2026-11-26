@@ -1,23 +1,19 @@
+# RUTAS PRINCIPALES DEL PROYECTO: decide qué app atiende cada dirección.
 """
-URL configuration for miproyecto project.
+Configuración de las URLs del proyecto miproyecto.
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+# admin: panel de administración de Django
 from django.contrib import admin
+# path: define una ruta. include: incorpora las rutas de otra app
 from django.urls import path, include
 
+# Lista de rutas. Django la recorre de arriba abajo y usa la primera que coincide
 urlpatterns = [
+    # /admin/ -> panel de administración
     path('admin/', admin.site.urls),
+    # / -> rutas de la app catalogo (catalogo/urls.py)
     path('', include('catalogo.urls')),
+    # /avanzado2/... -> rutas de la app avanzado2 (avanzado2/urls.py)
+    path('avanzado2/', include('avanzado2.urls')),
 ]

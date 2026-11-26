@@ -1,3 +1,7 @@
+# Aquí se definen los modelos de 'catalogo': cada modelo es una tabla de la base de datos.
+# Todavía no hay ninguno.
+
+# models: clases de Django para crear modelos y sus campos
 from django.db import models
 
-# Create your models here.
+# Crea aquí tus modelos.
