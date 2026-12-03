@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Aquí se definen los modelos de 'avanzado2': cada modelo es una tabla de la base de datos.
 # Todavía no hay ninguno.
 

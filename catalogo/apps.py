@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Configuración de la app 'catalogo'.
 
 # AppConfig: clase base de Django para configurar una app

@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Punto de entrada para servidores web ASÍNCRONOS (ASGI). Se usa al publicar la web.
 """
 Configuración ASGI del proyecto miproyecto.

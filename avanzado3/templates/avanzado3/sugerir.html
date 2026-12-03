@@ -1,0 +1,8 @@
+{# Autor: David Quesada #}
+<h1>Sugerir un libro</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enviar</button>
+</form>

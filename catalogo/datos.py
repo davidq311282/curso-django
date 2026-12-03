@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # DATOS DEL CATÁLOGO. De momento sustituyen a la base de datos.
 # LIBROS es una lista de diccionarios: cada diccionario es un libro.
 LIBROS = [

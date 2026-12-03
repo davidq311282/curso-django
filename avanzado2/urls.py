@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # RUTAS DE LA APP AVANZADO2.
 # El prefijo 'avanzado2/' ya lo pone miproyecto/urls.py, aquí no se repite.
 from django.urls import path

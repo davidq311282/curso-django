@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Aquí se escriben las pruebas automáticas de 'catalogo' (se lanzan con: python manage.py test).
 # Todavía no hay ninguna.
 

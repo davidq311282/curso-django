@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # VISTAS DE LA APP AVANZADO2 (práctica avanzada 2, todavía en desarrollo).
 
 # render: sirve para mostrar plantillas HTML (todavía no se usa)
@@ -46,3 +47,6 @@ def detalle(request, id):
         if libro["id"] == id:
             return HttpResponse(f"{libro['titulo']} ({libro['anio']})")
     raise Http404("Ese libro no existe")
+
+def precios(request):
+    return render(request, "avanzado4/precios.html", {"libros": LIBROS})

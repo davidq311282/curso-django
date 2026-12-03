@@ -1,0 +1,19 @@
+{# PLANTILLA DE LA PÁGINA DE INICIO DE LA APP CATALOGO #}
+
+{# Hereda de templates/base.html: usa su estructura y solo rellena sus bloques #}
+{% extends "base.html" %}
+
+{# Bloque "titulo": texto que aparece en la pestaña del navegador #}
+{% block titulo %}Inicio{% endblock %}
+
+{# Bloque "contenido": parte principal de la página #}
+{% block contenido %}
+
+{# Título visible de la página #}
+<h1>Biblioteca</h1>
+
+{# Enlace al catálogo: {% url 'lista_libros' %} genera la dirección (/libros/) a partir del nombre de la ruta en urls.py #}
+<p><a href="{% url 'lista_libros' %}">Ver el catálogo</a></p>
+
+{# Cierra el bloque "contenido" #}
+{% endblock %}

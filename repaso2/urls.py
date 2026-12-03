@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # RUTAS DE LA APP REPASO2: relaciona cada dirección con su vista.
 # En miproyecto/urls.py tienen delante el prefijo repaso2/
 

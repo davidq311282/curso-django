@@ -1,3 +1,4 @@
+# Autor: David Quesada
 from django import forms
 
 class SugerenciaForm(forms.Form):
@@ -7,6 +8,14 @@ class SugerenciaForm(forms.Form):
     email = forms.EmailField(label='Tu email (opcional)', required=False)
     comentario = forms.CharField(
         label='Comentario (opcional)',
+        widget=forms.Textarea,
+        required=False,
+        )
+
+class RepasoForm(forms.Form):
+    nombre = forms.CharField(label='Nombre', max_length=250)
+    comentario = forms.CharField(
+        label='Comentario',
         widget=forms.Textarea,
         required=False,
         )

@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # CONFIGURACIÓN GENERAL DEL PROYECTO: apps, base de datos, idioma, seguridad...
 """
 Configuración de Django para el proyecto miproyecto.
@@ -59,6 +60,15 @@ INSTALLED_APPS = [
     'repaso2',
     # App de la práctica avanzada 2
     'avanzado2',
+     # App de la repaso de la sesión 3
+    'repaso3',
+    'avanzado3',
+    'repaso4',
+    'avanzado4',
+    # App del repaso de la sesión 5 (calculadora de IVA)
+    'repaso5',
+    'avanzado5',
+
 ]
 
 # Capas por las que pasa cada petición antes de llegar a la vista, y cada
@@ -89,7 +99,8 @@ TEMPLATES = [
         # Motor de plantillas: el propio de Django
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         # Carpetas extra donde buscar plantillas (ninguna por ahora)
-        'DIRS': [],
+        #'DIRS': [],#
+        'DIRS': [BASE_DIR / 'templates'],
         # Busca también en la carpeta 'templates' de cada app
         'APP_DIRS': True,
         'OPTIONS': {
@@ -169,6 +180,7 @@ USE_TZ = True
 
 # Dirección desde la que se sirven los archivos estáticos
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Tipo de campo por defecto para la clave primaria
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -1,0 +1,24 @@
+{# Autor: David Quesada #}
+<!-- PLANTILLA BASE -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="author" content="David Quesada">
+        <title>{% block titulo %}Biblioteca{% endblock %} · Biblioteca</title>
+        <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    </head>
+    <body>
+        {% include "menu.html" %}
+        <main>
+            {% block contenido %}
+            {% endblock %}
+        </main>
+        <footer>
+            <p>Biblioteca del curso de Django · Autor: David Quesada</p>
+        </footer>
+        {% block scripts %}
+        {% endblock %}
+    </body>
+</html>

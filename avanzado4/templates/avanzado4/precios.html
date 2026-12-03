@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load biblioteca_tags %}
+{% block titulo %}Precios·{{ block.super }}{% endblock %}
+{% block contenido %}
+<h1>Precios de la Biblioteca</h1>
+<p>
+    Libros en el catálogo: {% total_libros %}.
+    Disponibles ahora: {% total_libros True %}.
+</p>
+<ul>
+    {% for libro in libros %}
+        <li>
+            <strong>{{ libro.titulo }}</strong>: {{ libro.precio|euros }}
+            <br>
+            {{ libro.sinopsis|recorte:50 }}
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

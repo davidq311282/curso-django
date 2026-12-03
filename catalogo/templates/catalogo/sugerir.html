@@ -1,17 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sugerir un libro</title>
-</head>
-<body>
-    <h1>Sugerir un libro</h1>
-    <p>Si quieres sugerir un libro para que lo añadamos a nuestro catálogo, rellena el siguiente formulario:</p>
-    <form method="post" novalidate>
-        #{% csrf_token %}
-        {{ form }}
-        <button type="submit">Enviar sugerencia</button>
-    </form>
-</body>
-</html>
+{# Autor: David Quesada #}
+{% extends "base.html" %}
+{% block titulo %}Sugerir un libro{% endblock %}
+{% block contenido %}
+<h1>Sugerir un libro</h1>
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form }}
+<button type="submit">Enviar sugerencia</button>
+</form>
+{% endblock %}

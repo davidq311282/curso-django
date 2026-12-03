@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # PRÁCTICA 1: repaso de Python (variables, condicionales, bucles, colecciones,
 # funciones y clases).
 

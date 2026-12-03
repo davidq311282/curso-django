@@ -1,0 +1,7 @@
+{# Autor: David Quesada #}
+<h1>Sugerencias recibidas</h1>
+<ul>
+    {% for libro in libros %}
+    <li>{{ libro.titulo }}, de {{ libro.autor }} ({{ libro.anio }})</li>
+    {% endfor %}
+</ul>

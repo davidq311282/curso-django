@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Funciones de ayuda que se reutilizan en otros archivos (por ejemplo, en practica1.py).
 
 # Devuelve el precio con el IVA sumado. Si no se indica el IVA, usa el 4 %

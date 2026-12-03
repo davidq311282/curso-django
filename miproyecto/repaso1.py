@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # REPASO 1: buscar los libros de un autor usando una función.
 
 # Pide al usuario el nombre del autor

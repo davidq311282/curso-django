@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Librerias que necesita el proyecto. Se instalan con: pip install -r miproyecto/requirements.txt
 # Soporte asincrono (ASGI) que necesita Django
 asgiref==3.13.0

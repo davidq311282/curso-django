@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Punto de entrada para servidores web SÍNCRONOS (WSGI). Se usa al publicar la web.
 """
 Configuración WSGI del proyecto miproyecto.

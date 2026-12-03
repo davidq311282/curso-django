@@ -1,0 +1,23 @@
+{# Autor: David Quesada #}
+{# Hereda la estructura común (cabecera, estilos...) de templates/base.html #}
+{% extends "base.html" %}
+{# Necesario para usar la etiqueta {% static %} #}
+{% load static %}
+
+{% block titulo %}Calculadora{% endblock %}
+
+{% block contenido %}
+<h1>Calculadora</h1>
+<p>Escribe un precio y pulsa «Calcular» para ver el precio con el 4 % de IVA.</p>
+{# Campo numérico donde se escribe el precio sin IVA #}
+<input type="number" id="precio" step="0.01">
+{# type="button": no envía ningún formulario, así la página no se recarga #}
+<button type="button" id="calcular">Calcular</button>
+{# Párrafo vacío donde JavaScript escribe el resultado #}
+<p id="resultado"></p>
+{% endblock %}
+
+{% block scripts %}
+{# Carga repaso5/static/repaso5/calculadora.js #}
+<script src="{% static 'repaso5/calculadora.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %} {# Hereda la estructura general de la plantilla base.html #}
+{% load static %}
+{% block titulo %}Catálogo{% endblock %} {# Rellena el bloque "titulo" de base.html (título de la pestaña) #}
+{% block contenido %} {# Abre el bloque "contenido": aquí va lo propio de esta página #}
+
+<h1>Catálogo</h1> {# Encabezado principal de la página #}
+
+<p>
+    <input type="text" id="filtro" placeholder="filtrar por título"> {# Campo de búsqueda #}
+    <button type="button" id="ocultar">Ocultar agotados</button>
+</p>
+
+<ul id="lista">
+    {% for libro in libros %}
+    
+    <li class="libro" data-titulo="{{ libro.titulo }}" data-disponible="{{ libro.disponible|lower }}">
+        <a href="{% url 'detalle_libro' libro.id %}">{{ libro.titulo }}</a>
+        —
+        {% if libro.disponible %}
+        <span>Disponible</span>
+        {% else %}
+        <span class="agotado">Agotado</span>
+        {% endif %}
+    </li>
+    
+    {% empty %}
+   
+    <li>No hay libros en el catálogo.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/catalogo.js' %}"></script>
+{% endblock %}

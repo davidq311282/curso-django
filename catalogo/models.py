@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # Aquí se definen los modelos de 'catalogo': cada modelo es una tabla de la base de datos.
 # Todavía no hay ninguno.
 
@@ -5,3 +6,12 @@
 from django.db import models
 
 # Crea aquí tus modelos.
+class Libro(models.Model):
+    titulo = models.CharField(max_length=200)
+    anio = models.PositiveIntegerField()
+    precio = models.DecimalField(max_digits=6, decimal_places=2)
+    disponible = models.BooleanField(default=True)
+    sinopsis = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.titulo

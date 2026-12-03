@@ -1,0 +1,16 @@
+{# Autor: David Quesada #}
+{# Hereda la estructura común (cabecera, estilos...) de templates/base.html #}
+{% extends "base.html" %}
+
+{% block contenido %}
+<h1>Clásicos</h1>
+<ul>
+    {# Recorre la lista 'libros' que envía la vista clasicos #}
+    {% for libro in libros %}
+        <li>{{ libro.titulo }} ({{ libro.anio }})</li>
+    {% empty %}
+        {# Se muestra solo si la lista está vacía #}
+        <li>No hay libros anteriores a 1900.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

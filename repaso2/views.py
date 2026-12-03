@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # VISTAS DE LA APP REPASO2: reciben una petición (request) y devuelven una respuesta.
 
 # HttpResponse: respuesta que se envía al navegador

@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # RUTAS PRINCIPALES DEL PROYECTO: decide qué app atiende cada dirección.
 """
 Configuración de las URLs del proyecto miproyecto.
@@ -16,4 +17,16 @@ urlpatterns = [
     path('', include('catalogo.urls')),
     # /avanzado2/... -> rutas de la app avanzado2 (avanzado2/urls.py)
     path('avanzado2/', include('avanzado2.urls')),
+    # /repaso3/... -> rutas de la app repaso3 (repaso3/urls.py)
+    path('repaso3/', include('repaso3.urls')),
+    path("", include("avanzado3.urls")),
+    # /repaso4/... -> rutas de la app repaso4 (repaso4/urls.py)
+    path('repaso4/', include('repaso4.urls')),
+    # /repaso5/... -> rutas de la app repaso5 (repaso5/urls.py)
+    path('repaso5/', include('repaso5.urls')),
+    path('avanzado5/', include('avanzado5.urls')),
+    # /avanzado4/... -> rutas de la app avanzado4 (avanzado4/urls.py)
+    path('avanzado4/', include('avanzado4.urls')),
+    path('', include('avanzado4.urls')),
+
 ]

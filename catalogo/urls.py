@@ -1,3 +1,4 @@
+# Autor: David Quesada
 # RUTAS DE LA APP CATALOGO: relaciona cada dirección con su vista.
 
 # path: función para definir una ruta
@@ -13,4 +14,6 @@ urlpatterns = [
     path('libros/', views.lista_libros, name='lista_libros'),
     path('sugerir/', views.sugerir, name='sugerir'),
     path('gracias/', views.gracias, name='gracias'),
+    path('libros/<int:pk>/', views.detalle_libro, name='detalle_libro'),
+
 ]

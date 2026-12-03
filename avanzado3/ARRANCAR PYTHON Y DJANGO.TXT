@@ -1,0 +1,11 @@
+Autor: David Quesada
+venv\Scripts\activate
+python manage.py runserver
+
+python manage.py startapp avanzado4
+
+ ---- JavaScript ----
+Ciclo de trabajo en cada tarea: escribe el código en VS Code ® guarda (Ctrl + S) ® ve al navegador ®
+recarga con Ctrl + F5 (así el navegador no usa una copia antigua del archivo JavaScript) ® observa el
+resultado. Para ver los mensajes de la consola, abre las herramientas de desarrollador (F12) y ve a la
+pestaña Consola.

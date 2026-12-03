@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# Autor: David Quesada
 # Herramienta de línea de comandos del proyecto. Se usa siempre así:
 #   python manage.py <comando>   (runserver, startapp, migrate, check...)
 # Lo genera Django y normalmente no hace falta modificarlo.

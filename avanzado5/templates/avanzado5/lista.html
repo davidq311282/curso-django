@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Lista de lectura{% endblock %}
+{% block contenido %}
+
+<h1>Mi lista de lectura</h1>
+<p>
+    <input type="text" id="filtro-av" placeholder="Filtrar por título">
+    <label>
+        <input type="checkbox" id="ocultar-agotados"> Ocultar agotados
+    </label>
+</p>
+
+<ul id="lista-av">
+    {% for libro in libros %}
+    <li class="libro-av"
+    data-titulo="{{ libro.titulo }}"
+    data-disponible="{{ libro.disponible|lower }}">
+    {{ libro.titulo }} — {{ libro.autor }}
+</li>
+
+{% endfor %}
+</ul>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/avanzado5.js' %}"></script>
+{% endblock %}

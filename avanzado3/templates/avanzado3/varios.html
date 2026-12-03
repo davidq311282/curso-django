@@ -1,0 +1,11 @@
+﻿{# Autor: David Quesada #}
+<h1>Sugerir tres libros</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ formset.management_form }}
+    {% for form in formset %}
+        {{ form.as_p }}
+        <hr>
+    {% endfor %}
+    <button type="submit">Enviar todos</button>
+</form>
