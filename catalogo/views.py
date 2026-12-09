@@ -1,10 +1,11 @@
 # Autor: David Quesada
 # VISTAS DE LA APP CATALOGO: reciben una petición (request) y devuelven una respuesta.
-
+#import time
 # render: sirve para mostrar plantillas HTML (todavía no se usa)
 #from django.shortcuts import render
 from django.shortcuts import get_object_or_404, redirect, render
-from django.http import HttpResponse
+#from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 # Importa la lista de libros de datos.py
 from .datos import LIBROS
 from .forms import SugerenciaForm
@@ -57,3 +58,18 @@ def detalle_libro(request, pk):
         'catalogo/detalle_libro.html',
         {'libro': libro},
     )
+
+def api_libros(request):
+    # Espera 2 segundos en cada búsqueda para poder ver el mensaje "Buscando..."
+    #time.sleep(2)
+    q = request.GET.get('q', '')
+
+    libros = Libro.objects.filter(titulo__icontains=q)
+    datos = []
+    for libro in libros:
+        datos.append({
+            'id': libro.id, 'titulo': libro.titulo, 'anio': libro.anio, 'precio': float(libro.precio),
+            'disponible': libro.disponible,
+        })
+    return JsonResponse({'libros': datos})
+

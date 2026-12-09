@@ -15,5 +15,43 @@
 {# Enlace al catálogo: {% url 'lista_libros' %} genera la dirección (/libros/) a partir del nombre de la ruta en urls.py #}
 <p><a href="{% url 'lista_libros' %}">Ver el catálogo</a></p>
 
+<p>
+    <input type="text" id="buscador" placeholder="Buscar un libro">
+    <button type="button" id="buscar">Buscar</button>
+</p>
+<div id="resultados"></div>
+
 {# Cierra el bloque "contenido" #}
+{% endblock %}
+
+{# Bloque "scripts": va fuera de "contenido" para que se cargue después de jQuery #}
+{% block scripts %}
+<script>
+    $('#buscar').click(function () {
+        const texto = $('#buscador').val();
+        $('#resultados').text('Buscando...');
+        $.getJSON("{% url 'api_libros' %}", {q: texto}, function (datos) {
+            if (datos.libros.length === 0) {
+                $('#resultados').text('No se ha encontrado ningún libro.');
+                return;
+            }
+            const lista = $('<ul>');
+
+            $.each(datos.libros, function (i, libro) {
+                const enlace = $('<a>')
+                .attr('href', '/libros/' + libro.id + '/')
+                .text(libro.titulo);
+                 let estado = 'Agotado';
+                if (libro.disponible) {
+                    estado = 'Disponible';
+                }
+                lista.append($('<li>').append(enlace).append(' — ' + estado));
+            });
+            $('#resultados').empty().append(lista);
+            
+        }).fail(function () {
+            $('#resultados').text('No se ha podido buscar');
+        });
+    });
+</script>
 {% endblock %}

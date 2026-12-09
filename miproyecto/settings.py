@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     # App del repaso de la sesión 5 (calculadora de IVA)
     'repaso5',
     'avanzado5',
+    'repaso6',
 
 ]
 

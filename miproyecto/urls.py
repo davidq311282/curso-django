@@ -25,6 +25,8 @@ urlpatterns = [
     # /repaso5/... -> rutas de la app repaso5 (repaso5/urls.py)
     path('repaso5/', include('repaso5.urls')),
     path('avanzado5/', include('avanzado5.urls')),
+    # /repaso6/... -> rutas de la app repaso6 (repaso6/urls.py)
+    path('repaso6/', include('repaso6.urls')),
     # /avanzado4/... -> rutas de la app avanzado4 (avanzado4/urls.py)
     path('avanzado4/', include('avanzado4.urls')),
     path('', include('avanzado4.urls')),

@@ -15,5 +15,7 @@ urlpatterns = [
     path('sugerir/', views.sugerir, name='sugerir'),
     path('gracias/', views.gracias, name='gracias'),
     path('libros/<int:pk>/', views.detalle_libro, name='detalle_libro'),
+    # /api/libros/?q=... -> devuelve en JSON los libros que coinciden con la búsqueda
+    path('api/libros/', views.api_libros, name='api_libros'),
 
 ]
