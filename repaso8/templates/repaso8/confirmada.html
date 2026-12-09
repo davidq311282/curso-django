@@ -1,0 +1,11 @@
+{# Autor: David Quesada #}
+{# CONFIRMACIÓN DE RESERVA: hereda de base.html #}
+{% extends "base.html" %}
+
+{% block titulo %}Reserva confirmada{% endblock %}
+
+{% block contenido %}
+<h1>¡Reserva confirmada!</h1>
+<p>Tu reserva se ha guardado correctamente.</p>
+<p><a href="{% url 'reservar' %}">Hacer otra reserva</a></p>
+{% endblock %}

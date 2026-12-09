@@ -1,0 +1,15 @@
+{# Autor: David Quesada #}
+{# FORMULARIO DE RESERVA: hereda de base.html #}
+{% extends "base.html" %}
+
+{% block titulo %}Reservar un libro{% endblock %}
+
+{% block contenido %}
+<h1>Reservar un libro</h1>
+<!-- novalidate: el navegador no valida, así se ven los mensajes del servidor -->
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Reservar</button>
+</form>
+{% endblock %}

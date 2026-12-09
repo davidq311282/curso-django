@@ -71,6 +71,8 @@ INSTALLED_APPS = [
     'repaso6',
     # App del repaso de la sesión 7 (jQuery y AJAX: libros clásicos)
     'repaso7',
+    # App del repaso de la sesión 8 (formularios: reservas)
+    'repaso8',
 
 ]
 
