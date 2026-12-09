@@ -40,6 +40,7 @@ def sugerir(request):
     if request.method == 'POST':
         form = SugerenciaForm(request.POST)
         if form.is_valid():
+            form.save()  # Guarda la sugerencia en la base de datos
             # Aquí podrías guardar la sugerencia en la base de datos o enviarla por correo
             return redirect('gracias')
     else:

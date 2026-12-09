@@ -1,0 +1,45 @@
+{# Autor: David Quesada #}
+{# PÁGINA DE CLÁSICOS: hereda de base.html y pide los libros con jQuery (AJAX) #}
+{% extends "base.html" %}
+
+{% block titulo %}Libros clásicos{% endblock %}
+
+{% block contenido %}
+<h1>Libros clásicos (anteriores a 1900)</h1>
+<!-- Botón que lanza la petición; type="button" para que no envíe ningún formulario -->
+<button type="button" id="cargar">Cargar clásicos</button>
+<!-- Zona vacía donde jQuery escribirá los mensajes y la lista -->
+<div id="resultado"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Cuando se pulsa el botón con id "cargar", se ejecuta esta función
+    $('#cargar').click(function () {
+        // 1. Mensaje de espera mientras llega la respuesta del servidor
+        $('#resultado').text('Cargando…');
+
+        // 2. Pide los datos JSON a la vista api_clasicos sin recargar la página.
+        //    La función se ejecuta cuando llega la respuesta (callback)
+        $.getJSON('/repaso7/api/clasicos/', function (datos) {
+            // Si la lista viene vacía, se avisa y se sale de la función
+            if (datos.libros.length === 0) {
+                $('#resultado').text('No hay libros clásicos.');
+                return;
+            }
+            // 3. Crea una lista <ul> vacía (todavía no está en la página)
+            const lista = $('<ul>');
+            // Recorre cada libro recibido: i es la posición, libro el diccionario
+            $.each(datos.libros, function (i, libro) {
+                // Crea un <li> con el título; .text() lo inserta como texto plano
+                lista.append($('<li>').text(libro.titulo));
+            });
+            // Borra "Cargando…" y coloca la lista en la zona de resultado
+            $('#resultado').empty().append(lista);
+        // 4. Si la petición falla (servidor caído o error), muestra un aviso
+        }).fail(function () {
+            $('#resultado').text('No se han podido cargar los libros.');
+        });
+    });
+</script>
+{% endblock %}

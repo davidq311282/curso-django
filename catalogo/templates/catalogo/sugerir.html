@@ -6,6 +6,7 @@
 <form method="post" novalidate>
 {% csrf_token %}
 {{ form }}
+<p class="privacidad">Tu email es opcional: solo sirve para responderte y no se publica.</p>
 <button type="submit">Enviar sugerencia</button>
 </form>
 {% endblock %}
