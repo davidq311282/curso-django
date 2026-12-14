@@ -92,7 +92,7 @@
       "precio": "11.90",
       "disponible": true,
       "sinopsis": "Relatos en los que la infancia aparece como un mundo de soledad, fantasía y crueldad.",
-      "autor": 5
+      "autor": 8
     }
   },
   {
@@ -104,7 +104,7 @@
       "precio": "12.90",
       "disponible": true,
       "sinopsis": "",
-      "autor": 6
+      "autor": 5
     }
   },
   {
@@ -116,7 +116,7 @@
       "precio": "13.50",
       "disponible": false,
       "sinopsis": "Cuentos de laberintos, bibliotecas infinitas y espejos que multiplican la realidad.",
-      "autor": 7
+      "autor": 6
     }
   },
   {
@@ -128,7 +128,7 @@
       "precio": "16.90",
       "disponible": true,
       "sinopsis": "Una joven llega a Barcelona tras la guerra y encuentra una casa familiar llena de tensiones.",
-      "autor": 8
+      "autor": 7
     }
   },
   {
@@ -140,7 +140,7 @@
       "precio": "13.90",
       "disponible": true,
       "sinopsis": "En una isla durante la guerra civil, una adolescente descubre la hipocresía y la crueldad del mundo de los adultos.",
-      "autor": 5
+      "autor": 8
     }
   }
 ]
