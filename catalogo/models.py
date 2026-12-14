@@ -1,6 +1,5 @@
 # Autor: David Quesada
 # Aquí se definen los modelos de 'catalogo': cada modelo es una tabla de la base de datos.
-# Todavía no hay ninguno.
 
 # models: clases de Django para crear modelos y sus campos
 from django.db import models
@@ -16,6 +15,14 @@ class Autor(models.Model):
     def __str__(self):
         return self.nombre
 
+class Genero(models.Model):
+    nombre = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        verbose_name_plural = 'géneros'
+
+    def __str__(self):
+        return self.nombre
 
 class Libro(models.Model):
     titulo = models.CharField(max_length=200)
@@ -27,6 +34,11 @@ class Libro(models.Model):
         Autor,
         on_delete=models.PROTECT,
         null=True,
+        blank=True,
+        related_name='libros',
+    )
+    generos = models.ManyToManyField(
+        Genero,
         blank=True,
         related_name='libros',
     )

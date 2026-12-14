@@ -9,7 +9,7 @@ from django.http import HttpResponse, JsonResponse
 # Importa la lista de libros de datos.py
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Autor, Libro
+from .models import Autor, Genero, Libro
 
 # Página de inicio: muestra cuántos libros hay en el catálogo
 #def inicio(request):#
@@ -32,7 +32,11 @@ def inicio(request):
     #return HttpResponse(texto)
 
 def lista_libros(request):
-    libros = Libro.objects.all()
+    libros = Libro.objects.select_related('autor')
+    libros = libros.prefetch_related('generos')
+    genero = request.GET.get('genero')
+    if genero and genero.isdigit():
+        libros = libros.filter(generos__pk=genero)
     return render(request, 'catalogo/lista_libros.html', {'libros': libros})
 
 
@@ -92,5 +96,13 @@ def detalle_autor(request, pk):
         request,
         'catalogo/detalle_autor.html',
         {'autor': autor},
+    )
+    
+def detalle_genero(request, pk):
+    genero = get_object_or_404(Genero, pk=pk)
+    return render(
+        request,
+        'catalogo/detalle_genero.html',
+        {'genero': genero},
     )
 

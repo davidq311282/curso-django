@@ -21,5 +21,6 @@ urlpatterns = [
     path('autores/', views.lista_autores, name='lista_autores'),
     # /autores/2/ -> ficha de un autor
     path('autores/<int:pk>/', views.detalle_autor, name='detalle_autor'),
+    path('generos/<int:pk>/', views.detalle_genero, name='detalle_genero'),
 
 ]

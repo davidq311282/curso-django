@@ -27,10 +27,19 @@
         {% else %}
         <span class="agotado">Agotado</span>
         {% endif %}
+        <br>
+        <small>
+            {% for genero in libro.generos.all %}
+            {% if not forloop.first %}·{% endif %}
+            <a href="{% url 'detalle_genero' genero.pk %}">
+                {{ genero.nombre }}
+            </a>
+            {% endfor %}
+        </small>
     </li>
-    
+
     {% empty %}
-   
+
     <li>No hay libros en el catálogo.</li>
     {% endfor %}
 </ul>
