@@ -15,6 +15,12 @@
     
     <li class="libro" data-titulo="{{ libro.titulo }}" data-disponible="{{ libro.disponible|lower }}">
         <a href="{% url 'detalle_libro' libro.id %}">{{ libro.titulo }}</a>
+        {% if libro.autor %}
+            de
+            <a href="{% url 'detalle_autor' libro.autor.pk %}">
+                {{ libro.autor.nombre }}
+            </a>
+        {% endif %}
         —
         {% if libro.disponible %}
         <span>Disponible</span>

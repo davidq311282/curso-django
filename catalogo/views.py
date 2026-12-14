@@ -9,7 +9,7 @@ from django.http import HttpResponse, JsonResponse
 # Importa la lista de libros de datos.py
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Libro
+from .models import Autor, Libro
 
 # Página de inicio: muestra cuántos libros hay en el catálogo
 #def inicio(request):#
@@ -73,4 +73,24 @@ def api_libros(request):
             'disponible': libro.disponible,
         })
     return JsonResponse({'libros': datos})
+
+
+# Página /autores/: todos los autores, cada uno con sus libros
+def lista_autores(request):
+    autores = Autor.objects.all()
+    return render(
+        request,
+        'catalogo/autores.html',
+        {'autores': autores},
+    )
+
+
+# Página /autores/<pk>/: la ficha de un autor (reto opcional)
+def detalle_autor(request, pk):
+    autor = get_object_or_404(Autor, pk=pk)
+    return render(
+        request,
+        'catalogo/detalle_autor.html',
+        {'autor': autor},
+    )
 

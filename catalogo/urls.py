@@ -17,5 +17,9 @@ urlpatterns = [
     path('libros/<int:pk>/', views.detalle_libro, name='detalle_libro'),
     # /api/libros/?q=... -> devuelve en JSON los libros que coinciden con la búsqueda
     path('api/libros/', views.api_libros, name='api_libros'),
+    # /autores/ -> lista de autores con sus libros
+    path('autores/', views.lista_autores, name='lista_autores'),
+    # /autores/2/ -> ficha de un autor
+    path('autores/<int:pk>/', views.detalle_autor, name='detalle_autor'),
 
 ]

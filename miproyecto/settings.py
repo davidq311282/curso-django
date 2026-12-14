@@ -73,6 +73,8 @@ INSTALLED_APPS = [
     'repaso7',
     # App del repaso de la sesión 8 (formularios: reservas)
     'repaso8',
+    # App del repaso de la sesión 9 (modelos y relaciones: autores españoles)
+    'repaso9',
 
 ]
 
