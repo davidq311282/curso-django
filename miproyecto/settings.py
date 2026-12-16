@@ -75,6 +75,8 @@ INSTALLED_APPS = [
     'repaso8',
     # App del repaso de la sesión 9 (modelos y relaciones: autores españoles)
     'repaso9',
+    # App del repaso de la sesión 10 (relaciones avanzadas: índice de géneros)
+    'repaso10',
 
 ]
 
@@ -192,5 +194,11 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # Tipo de campo por defecto para la clave primaria
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
+
 # Tipo de campo que se usa por defecto para el id de los modelos
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = 'login'

@@ -9,6 +9,8 @@ from django.contrib import admin
 # path: define una ruta. include: incorpora las rutas de otra app
 from django.urls import path, include
 
+from django.contrib.auth.views import LoginView, LogoutView
+
 # Lista de rutas. Django la recorre de arriba abajo y usa la primera que coincide
 urlpatterns = [
     # /admin/ -> panel de administración
@@ -33,8 +35,11 @@ urlpatterns = [
     path('repaso8/', include('repaso8.urls')),
     # /repaso9/... -> rutas de la app repaso9 (repaso9/urls.py)
     path('repaso9/', include('repaso9.urls')),
+    # /repaso10/... -> rutas de la app repaso10 (repaso10/urls.py)
+    path('repaso10/', include('repaso10.urls')),
     # /avanzado4/... -> rutas de la app avanzado4 (avanzado4/urls.py)
     path('avanzado4/', include('avanzado4.urls')),
     path('', include('avanzado4.urls')),
-
+    path("login/", LoginView.as_view(template_name="login.html"), name="login",),
+    path("logout/", LogoutView.as_view(), name="logout"),
 ]

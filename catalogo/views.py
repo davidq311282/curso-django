@@ -9,7 +9,9 @@ from django.http import HttpResponse, JsonResponse
 # Importa la lista de libros de datos.py
 from .datos import LIBROS
 from .forms import SugerenciaForm
-from .models import Autor, Genero, Libro
+from .models import Autor, Genero, Libro, Sugerencia
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
 
 # Página de inicio: muestra cuántos libros hay en el catálogo
 #def inicio(request):#
@@ -106,3 +108,23 @@ def detalle_genero(request, pk):
         {'genero': genero},
     )
 
+@login_required
+def lista_sugerencias(request):
+    sugerencias = Sugerencia.objects.order_by('-fecha')
+    return render(
+        request,
+        'catalogo/sugerencias.html',
+        {'sugerencias': sugerencias},
+    )
+
+
+# Página /cuenta/nueva/: formulario para crear un usuario nuevo
+def crear_cuenta(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+    return render(request, 'catalogo/crear_cuenta.html', {'form': form})

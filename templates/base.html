@@ -10,6 +10,18 @@
         <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
     </head>
     <body>
+        <div>
+            {% if user.is_authenticated %}
+            Hola, {{ user.username }}
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit">Cerrar sesión</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
+
         {% include "menu.html" %}
         <main>
             {% block contenido %}

@@ -1,0 +1,12 @@
+{# Autor: David Quesada #}
+{# PLANTILLA DEL ÍNDICE DE GÉNEROS #}
+{% extends "base.html" %}
+{% block titulo %}Índice de géneros{% endblock %}
+{% block contenido %}
+<h1>Índice de géneros</h1>
+<ul>
+{% for genero in generos %}
+    <li>{{ genero.nombre }}: {{ genero.libros.all|length }} libros</li>
+{% endfor %}
+</ul>
+{% endblock %}
