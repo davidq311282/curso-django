@@ -77,6 +77,8 @@ INSTALLED_APPS = [
     'repaso9',
     # App del repaso de la sesión 10 (relaciones avanzadas: índice de géneros)
     'repaso10',
+    # App del repaso de la sesión 11 (seguridad: página protegida con login)
+    'repaso11',
 
 ]
 

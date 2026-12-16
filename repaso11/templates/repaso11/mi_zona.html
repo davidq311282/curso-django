@@ -1,0 +1,9 @@
+{# Autor: David Quesada #}
+{# PLANTILLA DE MI ZONA: solo la ven los usuarios con sesión iniciada #}
+{% extends "base.html" %}
+{% block titulo %}Mi zona{% endblock %}
+{% block contenido %}
+<h1>Mi zona</h1>
+<p>Hola, {{ user.username }}.</p>
+<p>Hay {{ total }} sugerencias recibidas.</p>
+{% endblock %}
