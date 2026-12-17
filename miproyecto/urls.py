@@ -17,6 +17,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     # / -> rutas de la app catalogo (catalogo/urls.py)
     path('', include('catalogo.urls')),
+    # /avanzado11/panel/ -> rutas de la app avanzado11 (avanzado11/urls.py)
+    path('', include('avanzado11.urls')),
     # /avanzado2/... -> rutas de la app avanzado2 (avanzado2/urls.py)
     path('avanzado2/', include('avanzado2.urls')),
     # /repaso3/... -> rutas de la app repaso3 (repaso3/urls.py)

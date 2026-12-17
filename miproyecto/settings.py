@@ -81,6 +81,8 @@ INSTALLED_APPS = [
     'repaso11',
     # App de la práctica avanzada 10 (modelo intermedio through y anotaciones)
     'avanzado10',
+    # App de la práctica avanzada 11 (grupos, permisos, inlines y pruebas)
+    'avanzado11',
 
 ]
 
