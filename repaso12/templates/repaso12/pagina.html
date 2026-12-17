@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Libro favorito</h1>
+<p>Tu libro favorito: {{ favorito.titulo|default:"ninguno todavía" }}</p>
+
+{% if favorito %}
+    <form method="post" action="{% url 'repaso12_olvidar' %}">
+        {% csrf_token %}
+        <button type="submit">Olvidar favorito</button>
+    </form>
+{% endif %}
+
+{% for libro in libros %}
+    <form method="post" action="{% url 'repaso12_elegir' libro.pk %}">
+        {% csrf_token %}
+        <button type="submit">Elegir «{{ libro.titulo }}»</button>
+    </form>
+{% endfor %}
+{% endblock %}

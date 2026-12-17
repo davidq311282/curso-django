@@ -79,6 +79,8 @@ INSTALLED_APPS = [
     'repaso10',
     # App del repaso de la sesión 11 (seguridad: página protegida con login)
     'repaso11',
+    # App del repaso de la sesión 12 (sesiones: libro favorito)
+    'repaso12',
     # App de la práctica avanzada 10 (modelo intermedio through y anotaciones)
     'avanzado10',
     # App de la práctica avanzada 11 (grupos, permisos, inlines y pruebas)
