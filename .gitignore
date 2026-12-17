@@ -12,3 +12,5 @@ __pycache__/
 *.pyc
 # Respuestas de los ejercicios
 respuesta*.txt
+# Vídeos (demasiado grandes para GitHub)
+*.mp4
