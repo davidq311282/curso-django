@@ -6,6 +6,7 @@
 from django.shortcuts import get_object_or_404, redirect, render
 #from django.http import HttpResponse
 from django.http import HttpResponse, JsonResponse
+from django.views.decorators.http import require_POST
 # Importa la lista de libros de datos.py
 from .datos import LIBROS
 from .forms import SugerenciaForm
@@ -17,10 +18,19 @@ from django.contrib.auth.forms import UserCreationForm
 #def inicio(request):#
     # len(LIBROS) cuenta los libros de la lista
     #return HttpResponse(f"Biblioteca — {len(LIBROS)} libros en el catálogo")#
+#def inicio(request):
+ #   libros = Libro.objects.all()
+  #  return render(request, 'catalogo/inicio.html', {'libros': libros})
+
 def inicio(request):
     libros = Libro.objects.all()
-    return render(request, 'catalogo/inicio.html', {'libros': libros})
-
+    vistos = []
+    for pk in reversed(request.session.get('vistos', [])):
+        libro = Libro.objects.filter(pk=pk).first()
+        if libro:
+            vistos.append(libro)
+    contexto = {'libros': libros, 'vistos': vistos}
+    return render(request, 'catalogo/inicio.html', contexto)
 # Página que muestra los títulos de todos los libros
 #def lista_libros(request):
     # Empieza el HTML: un título y la apertura de una lista
@@ -60,10 +70,18 @@ def gracias(request):
 # Página de detalle de un libro: busca el libro por su id (pk)
 def detalle_libro(request, pk):
     libro = get_object_or_404(Libro, pk=pk)
+    fichas = request.session.get('fichas_vistas', 0)
+    request.session['fichas_vistas'] = fichas + 1
+    vistos = request.session.get('vistos', [])
+    if libro.pk in vistos:
+        vistos.remove(libro.pk)
+    vistos.append(libro.pk)
+    vistos = vistos[-5:]
+    request.session['vistos'] = vistos
     return render(
         request,
         'catalogo/detalle_libro.html',
-        {'libro': libro},
+        {'libro': libro, 'fichas': fichas},
     )
 
 def api_libros(request):
@@ -128,3 +146,13 @@ def crear_cuenta(request):
     else:
         form = UserCreationForm()
     return render(request, 'catalogo/crear_cuenta.html', {'form': form})
+
+@require_POST
+def borrar_vistos(request):
+    request.session.pop('vistos', None)
+    return redirect('inicio')
+
+def cambiar_tema(request, tema):
+    if tema in ('claro', 'oscuro'):
+        request.session['tema'] = tema
+    return redirect('inicio')

@@ -14,6 +14,22 @@
 
 {# Enlace al catálogo: {% url 'lista_libros' %} genera la dirección (/libros/) a partir del nombre de la ruta en urls.py #}
 <p><a href="{% url 'lista_libros' %}">Ver el catálogo</a></p>
+{% if vistos %}
+<h2>Vistos recientemente</h2>
+<ul>
+    {% for libro in vistos %}
+    <li>
+        <a href="{% url 'detalle_libro' libro.pk %}">{{ libro.titulo }}</a>
+    </li>
+    {% endfor %}
+</ul>
+
+<form method="post" action="{% url 'borrar_vistos' %}">
+    {% csrf_token %}
+    <button type="submit">Borrar historial</button>
+</form>
+
+{% endif %}
 
 <p>
     <input type="text" id="buscador" placeholder="Buscar un libro">

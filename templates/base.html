@@ -9,7 +9,7 @@
         <title>{% block titulo %}Biblioteca{% endblock %} · Biblioteca</title>
         <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
     </head>
-    <body>
+    <body class="{% if request.session.tema == 'oscuro' %}oscuro{% endif %}">
         <div>
             {% if user.is_authenticated %}
             Hola, {{ user.username }}
@@ -20,6 +20,7 @@
             {% else %}
             <a href="{% url 'login' %}">Iniciar sesión</a>
             {% endif %}
+
         </div>
 
         {% include "menu.html" %}
@@ -29,6 +30,11 @@
         </main>
         <footer>
             <p>Biblioteca del curso de Django · Autor: David Quesada</p>
+            <p>
+                Tema:
+                <a href="{% url 'cambiar_tema' 'claro' %}">claro</a> |
+                <a href="{% url 'cambiar_tema' 'oscuro' %}">oscuro</a>
+            </p>
         </footer>
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
         {% block scripts %}
