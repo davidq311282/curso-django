@@ -14,6 +14,10 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 # Path: sirve para manejar rutas de carpetas y archivos
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+import dj_database_url
+load_dotenv()
 
 # Las rutas dentro del proyecto se crean así: BASE_DIR / 'subcarpeta'.
 # Carpeta raíz del proyecto (donde está manage.py)
@@ -25,16 +29,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # AVISO DE SEGURIDAD: mantén en secreto la clave que se use en producción
 # Clave secreta que Django usa para firmar sesiones, cookies, etc. No se debe compartir
-SECRET_KEY = 'django-insecure-5xp_fk^)-d5ys7%o+y0bl%u&vu#!-9h)h83xzpnzic51)(4kmm'
+# Si no hay variable de entorno (por ejemplo, en local sin .env), usa una clave solo para desarrollo
+SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-clave-solo-para-desarrollo")
 
 # AVISO DE SEGURIDAD: no actives DEBUG en producción
 # True: muestra los errores con detalle. Solo para desarrollo; en producción, False
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 # Dominios desde los que se puede acceder a la web.
 # Vacío y con DEBUG = True, solo funciona en local (localhost)
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "").split(",")
 
+RENDER_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+if RENDER_HOST: ALLOWED_HOSTS.append(RENDER_HOST)
 
 # Definición de las aplicaciones
 
@@ -93,6 +100,8 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     # Mejoras de seguridad (por ejemplo, redirigir a HTTPS si se configura)
     'django.middleware.security.SecurityMiddleware',
+    # WhiteNoise: sirve los archivos estáticos en producción (va justo después de SecurityMiddleware)
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     # Activa las sesiones en cada petición
     'django.contrib.sessions.middleware.SessionMiddleware',
     # Ajustes generales, como añadir la barra final a las URLs
@@ -143,12 +152,9 @@ WSGI_APPLICATION = 'miproyecto.wsgi.application'
 
 # Base de datos: SQLite, que guarda todo en el archivo db.sqlite3
 DATABASES = {
-    'default': {
-        # Tipo de base de datos
-        'ENGINE': 'django.db.backends.sqlite3',
-        # Ruta del archivo de la base de datos
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+        )
 }
 
 
@@ -198,6 +204,15 @@ USE_TZ = True
 # Dirección desde la que se sirven los archivos estáticos
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
 
 # Tipo de campo por defecto para la clave primaria
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
